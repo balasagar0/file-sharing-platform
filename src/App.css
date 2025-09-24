@@ -1,0 +1,233 @@
+/* Reset and base styles */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+  background: #f7f9fb;
+  color: #222;
+}
+
+/* Navbar styles */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 0.75rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #1976d2;
+  letter-spacing: 1px;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.navbar-icon {
+  cursor: pointer;
+  color: #1976d2;
+  transition: color 0.2s;
+}
+
+.navbar-icon:hover {
+  color: #1565c0;
+}
+
+/* Auth forms */
+.auth-container {
+  max-width: 350px;
+  margin: 3rem auto;
+  background: #fff;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #1976d2;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+
+.auth-input:focus {
+  border-color: #1976d2;
+  outline: none;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+}
+
+.auth-btn:hover {
+  background: #1565c0;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.12);
+}
+
+/* Dashboard */
+.dashboard-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* File card styles */
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.file-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.file-card:hover {
+  box-shadow: 0 6px 24px rgba(25, 118, 210, 0.10);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.file-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #1976d2;
+  margin-bottom: 0.2rem;
+  word-break: break-all;
+}
+
+.file-meta {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.file-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.action-btn {
+  background: #e3f2fd;
+  color: #1976d2;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(25, 118, 210, 0.07);
+}
+
+.action-btn:hover {
+  background: #bbdefb;
+  color: #1565c0;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.13);
+}
+
+/* Upload area */
+.upload-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-label {
+  font-size: 1.1rem;
+  color: #1976d2;
+  margin-bottom: 1rem;
+}
+
+.upload-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.upload-btn:hover {
+  background: #1565c0;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.12);
+}
+
+/* Icon styles (Font Awesome or Material Icons) */
+.icon {
+  font-size: 1.2em;
+  vertical-align: middle;
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+  .dashboard-container {
+    padding: 0 0.5rem;
+  }
+  .file-list {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .auth-container {
+    padding: 1.2rem 1rem;
+  }
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Subtle transitions for all interactive elements */
+button, .action-btn, .upload-btn, .navbar-icon {
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
