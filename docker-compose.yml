@@ -25,9 +25,7 @@ services:
 
   # Spring Boot Backend
   backend:
-    build:
-      context: ./backend/demo
-      dockerfile: Dockerfile
+    image: bs582/file-sharing-backend:latest
     container_name: filesharing-backend
     restart: unless-stopped
     ports:
@@ -59,9 +57,7 @@ services:
 
   # React Frontend
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
+    image: bs582/file-sharing-frontend:latest
     container_name: filesharing-frontend
     restart: unless-stopped
     ports:
