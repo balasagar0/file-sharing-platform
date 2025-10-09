@@ -45,13 +45,13 @@ function Header() {
         </div>
         <div className="flex items-center gap-2">
           <button className="header-icon-btn" title="Notifications">
-            <BellIcon className="h-5 w-5" />
+            <BellIcon className="h-4 w-4" />
           </button>
           {isAuthenticated ? (
             <div className="flex items-center gap-3">
               <span className="header-username">{username}</span>
               <button className="header-icon-btn" title="Sign out" onClick={logout}>
-                <ArrowRightStartOnRectangleIcon className="h-5 w-5" />
+                <ArrowRightStartOnRectangleIcon className="h-4 w-4" />
               </button>
             </div>
           ) : (
