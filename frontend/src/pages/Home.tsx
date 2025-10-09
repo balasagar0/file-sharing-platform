@@ -156,15 +156,15 @@ export default function Home() {
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">10K+</div>
+                <div className="text-2xl font-bold text-white mb-2">10K+</div>
                 <div className="text-blue-100">Files Uploaded</div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">5K+</div>
+                <div className="text-2xl font-bold text-white mb-2">5K+</div>
                 <div className="text-blue-100">Active Users</div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">99.9%</div>
+                <div className="text-2xl font-bold text-white mb-2">99.9%</div>
                 <div className="text-blue-100">Uptime</div>
               </div>
             </div>
