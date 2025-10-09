@@ -76,9 +76,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* File Upload */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CloudArrowUpIcon className="h-6 w-6 text-blue-600" />
-              </div>
+              <CloudArrowUpIcon className="h-6 w-6 text-blue-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Easy Upload</h3>
               <p className="text-gray-600">
                 Drag and drop files or browse to upload. Support for all file types with progress tracking.
@@ -87,9 +85,7 @@ export default function Home() {
 
             {/* Folder Management */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FolderIcon className="h-6 w-6 text-green-600" />
-              </div>
+              <FolderIcon className="h-6 w-6 text-green-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Folder Organization</h3>
               <p className="text-gray-600">
                 Create folders, organize files, and maintain a clean file structure for better productivity.
@@ -98,9 +94,7 @@ export default function Home() {
 
             {/* File Sharing */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ShareIcon className="h-6 w-6 text-purple-600" />
-              </div>
+              <ShareIcon className="h-6 w-6 text-purple-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Secure Sharing</h3>
               <p className="text-gray-600">
                 Share files with custom permissions, expiration dates, and access controls.
@@ -109,9 +103,7 @@ export default function Home() {
 
             {/* Security */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ShieldCheckIcon className="h-6 w-6 text-red-600" />
-              </div>
+              <ShieldCheckIcon className="h-6 w-6 text-red-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Enterprise Security</h3>
               <p className="text-gray-600">
                 JWT authentication, encrypted storage, and secure file handling for maximum protection.
@@ -120,9 +112,7 @@ export default function Home() {
 
             {/* Analytics */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ChartBarIcon className="h-6 w-6 text-yellow-600" />
-              </div>
+              <ChartBarIcon className="h-6 w-6 text-yellow-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Analytics Dashboard</h3>
               <p className="text-gray-600">
                 Track file downloads, user activity, and storage usage with detailed analytics.
@@ -131,9 +121,7 @@ export default function Home() {
 
             {/* Cloud Storage */}
             <div className="text-center p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ServerIcon className="h-6 w-6 text-indigo-600" />
-              </div>
+              <ServerIcon className="h-6 w-6 text-indigo-600 mx-auto mb-3" />
               <h3 className="text-lg font-semibold text-gray-800 mb-2">Cloud Storage</h3>
               <p className="text-gray-600">
                 Scalable cloud storage with automatic backups and high availability.
