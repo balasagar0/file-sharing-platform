@@ -1,0 +1,10 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE}
+  frontend:
+    image: ${FRONTEND_IMAGE}
+
+# This file overrides only image names for production.
+# Provide BACKEND_IMAGE and FRONTEND_IMAGE via environment or a .env file.
+
+

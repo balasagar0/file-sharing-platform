@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { ToastProvider } from './components/Toast'
 import { AuthProvider } from './context/AuthContext'
 import { useAuth } from './context/AuthContext'
@@ -9,7 +9,7 @@ export default function App() {
     <AuthProvider>
       <ToastProvider>
         <div className="min-h-screen flex flex-col">
-          <Header />
+          <ConditionalHeader />
           <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
             <Outlet />
           </main>
@@ -17,6 +17,17 @@ export default function App() {
       </ToastProvider>
     </AuthProvider>
   )
+}
+
+function ConditionalHeader() {
+  const location = useLocation()
+  
+  // Don't show header on home page
+  if (location.pathname === '/') {
+    return null
+  }
+  
+  return <Header />
 }
 
 function Header() {

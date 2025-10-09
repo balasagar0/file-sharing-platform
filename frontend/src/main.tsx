@@ -8,6 +8,7 @@ import Login from './pages/Login.tsx'
 import Signup from './pages/Signup.tsx'
 import Dashboard from './pages/Dashboard.tsx'
 import FileView from './pages/FileView.tsx'
+import Home from './pages/Home.tsx'
 import ProtectedRoute from './components/ProtectedRoute.tsx'
 
 const router = createBrowserRouter([
@@ -15,7 +16,7 @@ const router = createBrowserRouter([
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <ProtectedRoute><Dashboard /></ProtectedRoute> },
+      { index: true, element: <Home /> },
       { path: 'dashboard', element: <ProtectedRoute><Dashboard /></ProtectedRoute> },
       { path: 'login', element: <Login /> },
       { path: 'signup', element: <Signup /> },

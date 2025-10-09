@@ -1,0 +1,67 @@
+name: CD - Deploy to EC2 via SSH
+
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: "Environment name"
+        required: false
+        default: "production"
+      backend_tag:
+        description: "Backend image tag to deploy"
+        required: false
+        default: "latest"
+      frontend_tag:
+        description: "Frontend image tag to deploy"
+        required: false
+        default: "latest"
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_BACKEND_NAME: ${{ github.repository }}/file-sharing-backend
+  IMAGE_FRONTEND_NAME: ${{ github.repository }}/file-sharing-frontend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare image refs
+        id: imgs
+        run: |
+          echo "BACKEND_IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND_NAME }}:${{ inputs.backend_tag }}" >> $GITHUB_OUTPUT
+          echo "FRONTEND_IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_FRONTEND_NAME }}:${{ inputs.frontend_tag }}" >> $GITHUB_OUTPUT
+
+      - name: Add SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
+
+      - name: Copy compose files to server
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.EC2_SSH_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
+          scp -o StrictHostKeyChecking=yes docker-compose.yml docker-compose.prod.yml ${{ secrets.EC2_SSH_USER }}@${{ secrets.EC2_HOST }}:/home/${{ secrets.EC2_SSH_USER }}/app/
+
+      - name: Deploy on server
+        run: |
+          ssh -o StrictHostKeyChecking=yes ${{ secrets.EC2_SSH_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
+          set -euo pipefail
+          cd ~/app
+          # Login to GHCR using PAT or GITHUB_TOKEN mirrored as secret
+          echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ secrets.GHCR_USERNAME }} --password-stdin
+          export BACKEND_IMAGE=${{ steps.imgs.outputs.BACKEND_IMAGE }}
+          export FRONTEND_IMAGE=${{ steps.imgs.outputs.FRONTEND_IMAGE }}
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml pull
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+          docker image prune -f
+          EOF
+
+
+
