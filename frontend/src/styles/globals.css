@@ -79,8 +79,8 @@ body {
 }
 
 .header-icon-btn svg {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 0.75rem !important;
+  height: 0.75rem !important;
 }
 
 .header-username {
